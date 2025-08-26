@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nexo — Tarifs</title>
+  <style>
+    body{font-family:system-ui,Arial;margin:0;background:#0b1220;color:#e5e7eb}
+    main{max-width:960px;margin:0 auto;padding:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .card{background:#0f172a;border-radius:12px;padding:16px}
+    input{padding:8px;border-radius:6px;border:1px solid #223;background:#0d1330;color:#e5e7eb;width:100%}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tarifs eSIM</h1>
+    <div class="grid">
+      <div class="card"><h3>Starter</h3><p>Data 5 GB + Minutes 100</p><b>19 $</b></div>
+      <div class="card"><h3>Plus</h3><p>Data 15 GB + Minutes 300</p><b>29 $</b></div>
+      <div class="card"><h3>Pro</h3><p>Data 40 GB + Minutes illimitées</p><b>45 $</b></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>Calculateur de marge (exemple)</h3>
+      <label>Coût fournisseur ($) <input id="cost" type="number" value="20"></label>
+      <label>Prix public ($) <input id="price" type="number" value="32"></label>
+      <p id="out"></p>
+    </div>
+  </main>
+  <script>
+    const cost = document.getElementById('cost')
+    const price = document.getElementById('price')
+    const out = document.getElementById('out')
+    function render(){
+      const c = parseFloat(cost.value||0), p = parseFloat(price.value||0)
+      const margin = p - c, rate = p? (margin/p*100).toFixed(1):0
+      out.textContent = `Marge brute: $${margin.toFixed(2)} (${rate}%)`
+    }
+    cost.oninput = price.oninput = render
+    render()
+  </script>
+</body>
+</html>
